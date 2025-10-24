@@ -115,6 +115,7 @@ int main(void) {
         20, -7
     };
     process_case(case3, 4, 2, "Caso 3: 4x2");
+    printf("\n=== Fin del programa: Ejercicio 1 completado correctamente ===\n");
 
     return 0;
 }
