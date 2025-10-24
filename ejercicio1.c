@@ -12,7 +12,6 @@
 static void print_matrix(const int *m, size_t rows, size_t cols) {
     for (size_t r = 0; r < rows; ++r) {
         for (size_t c = 0; c < cols; ++c) {
-            /* *(m + r*cols + c) es equivalente a m[r][c] sin usar indexado bidimensional */
             printf("%4d", *(m + r * cols + c));
         }
         putchar('\n');
@@ -23,7 +22,6 @@ static void print_matrix(const int *m, size_t rows, size_t cols) {
 static void matrix_to_array(const int *m, size_t rows, size_t cols, int *out) {
     size_t n = rows * cols;
     for (size_t k = 0; k < n; ++k) {
-        /* Recorremos linealmente: k = r*cols + c */
         *(out + k) = *(m + k);
     }
 }
@@ -32,14 +30,14 @@ static void matrix_to_array(const int *m, size_t rows, size_t cols, int *out) {
 static void bubble_sort_inplace(int *arr, size_t n) {
     if (n < 2) return;
     int swapped = 1;
-    /* Bubble clásico con bandera de corte temprano */
+    
     for (size_t i = 0; i < n - 1 && swapped; ++i) {
         swapped = 0;
         for (size_t j = 0; j < n - 1 - i; ++j) {
             int *a = arr + j;
             int *b = arr + j + 1;
             if (*a > *b) {
-                int temp = *a;   /* variable temporal permitida; no es arreglo auxiliar */
+                int temp = *a;   
                 *a = *b;
                 *b = temp;
                 swapped = 1;
@@ -87,6 +85,7 @@ static void process_case(const int *matrix_in, size_t rows, size_t cols, const c
     printf("Matriz reconstruida y ordenada de menor a mayor:\n");
     print_matrix(matrix_out, rows, cols);
     putchar('\n');
+    printf("\nMatriz ordenada correctamente.\n");
 
     free(flat);
     free(matrix_out);
